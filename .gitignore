@@ -1,0 +1,54 @@
+# ── 敏感信息（绝对不能提交）──
+.env
+*.pem
+*.key
+credentials*
+*secret*
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# ── IDE ──
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── 向量库/数据库（体积大, 本地重建即可）──
+data/vectordb/
+*.sqlite3
+*.db
+
+# ── 模型文件（太大）──
+models/*.bin
+models/*.safetensors
+models/*.pth
+models/*.pt
+checkpoints/
+*.ckpt
+
+# ── 评测输出 ──
+data/rag_eval_results.json
+
+# ── 日志/临时文件 ──
+outputs/
+*.log
+temp/
+
+# ── Node ──
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# ── Docker ──
+docker/data/
+
+# ── OS ──
+.DS_Store
+Thumbs.db

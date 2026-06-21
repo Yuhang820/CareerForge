@@ -1,0 +1,68 @@
+version: "3.9"
+
+services:
+  # ── 后端 API ────────────────────────────────────────
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "8080:8080"
+    env_file:
+      - ../.env
+    volumes:
+      - ../data:/app/data
+      - ../backend:/app/backend
+    depends_on:
+      - redis
+    networks:
+      - careerforge
+
+  # ── 前端 ────────────────────────────────────────────
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: ../docker/Dockerfile.frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8080
+    depends_on:
+      - backend
+    networks:
+      - careerforge
+
+  # ── Redis (缓存 / 会话存储) ────────────────────────
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - careerforge
+
+  # ── Neo4j (知识图谱 — 可选) ────────────────────────
+  neo4j:
+    image: neo4j:5-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/password
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    networks:
+      - careerforge
+    profiles:
+      - full  # 使用 docker compose --profile full up 启动
+
+volumes:
+  redis_data:
+  neo4j_data:
+  neo4j_logs:
+
+networks:
+  careerforge:
+    driver: bridge

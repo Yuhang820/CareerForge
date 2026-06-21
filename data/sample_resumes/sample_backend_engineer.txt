@@ -1,0 +1,36 @@
+张三 | 后端开发工程师 | 3年经验
+电话: 138xxxx1234 | 邮箱: zhangsan@email.com | GitHub: github.com/zhangsan
+
+【个人总结】
+有3年后端开发经验，熟悉Java和Go语言，参与过多个高并发系统的设计与开发。
+
+【工作经历】
+
+XX科技有限公司 | 后端开发工程师 | 2021.06 - 至今
+- 负责公司核心业务系统的后端开发
+- 参与了订单系统和用户系统的设计与开发
+- 使用Spring Boot和MySQL进行开发
+- 负责系统日常维护和bug修复
+
+YY互联网公司 | 初级后端工程师 | 2020.07 - 2021.05
+- 参与公司内部管理系统的开发
+- 负责部分API接口的编写
+- 使用Java和MyBatis框架
+- 配合前端完成接口联调
+
+【项目经验】
+
+电商订单系统
+- 后端技术栈: Spring Boot, MySQL, Redis
+- 实现了订单的创建、查询和状态管理
+- 使用Redis缓存热点数据
+- 数据库使用MySQL，做了基本的索引优化
+
+【教育背景】
+XX大学 | 计算机科学与技术 | 本科 | 2016 - 2020
+
+【技能】
+编程语言: Java, Go, Python
+框架: Spring Boot, MyBatis, Gin
+数据库: MySQL, Redis
+工具: Git, Docker, Linux
